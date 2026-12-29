@@ -8,7 +8,7 @@ Plan: open the board port PR first; the OB1203 driver follows only after it pass
 - [ ] Search again for `ck_ra6m5` / `CK-RA6M5` in Zephyr PRs and issues (someone may have started one).
 - [ ] Board photo `ck_ra6m5.webp` (≤ 100 KB) in `doc/`; `.. zephyr:board::` uses it.
 - [ ] Rebase on current `main`; build `hello_world`, `blinky` and `button` again.
-- [ ] Re-sign the commits with your own identity: `git rebase --signoff` (Claude never adds `Signed-off-by`).
+- [ ] Every commit carries your own `Signed-off-by` (`git rebase --signoff`) and keeps its `Assisted-by:` trailer, as the Zephyr contribution guidelines ask for AI-assisted changes.
 
 ## Files that move to the PR
 

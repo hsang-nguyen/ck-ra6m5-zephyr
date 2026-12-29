@@ -90,4 +90,4 @@ Copy vào `docs/journal/day7.md`, hoặc dán vào chat:
 2. `handler.log` của nhóm bị FAIL.
 3. Ảnh trace (`docs/la/*.png`) cùng dòng log tương ứng.
 
-Claude chỉ đánh dấu lớp 3 là pass sau khi thấy log thật.
+Lớp 3 chỉ được đánh dấu pass sau khi có log thật.
