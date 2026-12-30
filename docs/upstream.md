@@ -52,7 +52,7 @@ tests/drivers/flash/common and an I2C0 scan of the six on-board sensors.
 Signed-off-by: <your name> <your email>
 ```
 
-The PR description lists the twister summary from `docs/journal/day7.md`.
+The PR description lists the twister summary recorded in `NOTES.md`.
 
 ---
 

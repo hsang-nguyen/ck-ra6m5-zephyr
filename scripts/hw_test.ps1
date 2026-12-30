@@ -65,7 +65,7 @@ try {
 		foreach ($T in $G.T) { $TwArgs += @("-T", $T) }
 		$TwArgs += $G.Extra
 
-		Write-Host "`n=== $Name ===" -ForegroundColor Cyan
+		Write-Host "`n $Name " -ForegroundColor Cyan
 		& west @TwArgs
 		$Code = $LASTEXITCODE
 		$Summary += [pscustomobject]@{ Group = $Name; Result = $(if ($Code -eq 0) { "PASS" } else { "FAIL" }); Report = "$Out\twister.json" }
@@ -74,7 +74,6 @@ try {
 	Pop-Location
 }
 
-Write-Host "`n=== Summary ($Stamp) ===" -ForegroundColor Cyan
+Write-Host "`n Summary ($Stamp) " -ForegroundColor Cyan
 $Summary | Format-Table -AutoSize
 Write-Host "Logs: $OutRoot\$Stamp\<group>\ck_ra6m5_*\...\handler.log"
-Write-Host "Copy the summary and the failing handler.log into docs/journal/day7.md"

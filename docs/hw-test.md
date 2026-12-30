@@ -1,6 +1,6 @@
 # Chạy test trên board (lớp 3)
 
-Toàn bộ phần mềm đã build cho `ck_ra6m5`. Trên board chỉ còn ba việc: **nạp code, đọc log, đo tín hiệu**. Làm theo thứ tự dưới đây, ghi kết quả vào `docs/journal/day7.md`.
+Toàn bộ phần mềm đã build cho `ck_ra6m5`. Trên board chỉ còn ba việc: **nạp code, đọc log, đo tín hiệu**. Làm theo thứ tự dưới đây, ghi kết quả vào `NOTES.md`.
 
 Mọi lệnh chạy từ `E:\CK_RA6M5`.
 
@@ -82,9 +82,9 @@ Chạy lại một nhóm: `-Only i2c`. Log từng test nằm ở `build\hw\<th�
 
 Xem `docs/la/README.md`. Cần ít nhất một ảnh trace khớp với giá trị trong log.
 
-## 4. Gửi lại kết quả
+## 4. Lưu kết quả
 
-Copy vào `docs/journal/day7.md`, hoặc dán vào chat:
+Ghi vào `NOTES.md` §4:
 
 1. Bảng Summary cuối cùng của `hw_test.ps1`.
 2. `handler.log` của nhóm bị FAIL.

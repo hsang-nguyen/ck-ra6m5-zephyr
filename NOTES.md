@@ -62,7 +62,7 @@ Nguồn: OB1203 datasheet, Renesas, tháng 7/2022, 72 trang (`reference/OB1203-D
 - **HOCO 20 MHz đến từ OFS1 (HWM §6.2.4, §6.3.3):** trong `zephyr.hex`, OFS1_SEL `0x0100A280` = `0xFFFFF8F8`, nên bit HOCO lấy từ OFS1_SEC `0x0100A200` = `0xFFFFFDFF` → HOCOFRQ0 = `10b` = 20 MHz, khớp `clock-frequency` của `hoco` trong DT. HOCOEN = 1 (HOCO tắt sau reset), sau đó code khởi động clock của FSP bật lại.
 - **Chân (HWM bảng pin list tr.84–87):** P400 SCL0_A, P401 SDA0_A, P403 IRQ14-DS, P414 IRQ9, P804 IRQ1, P501 TXD5, P502 RXD5: khớp DTS. P708 là IRQ11, nhưng chỉ dùng làm đầu ra nên không bật `port_irq11`.
 - **UM khớp với code:** LED1 đỏ P610, LED3 xanh lá P609, LED4 xanh dương P601, LED2 RGB P602/P603/P605; S2 P804 (IRQ01); OB1203 INT P403 (IRQ14); ZMOD4510 INT P404 RES_N P306; ZMOD4410 INT P402 RES_N P307; ICM-20948 AD0 kéo xuống GND (0x68), INT1 P008; data flash 8 KB (`storage_partition` 8K); Pmod2 chân 9 P414 (SSLB1), chân 10 P708 (SSLB3).
-- **Khác biệt và chưa rõ:** UM v1 không nhắc tới USB-serial J20 (console SCI5), chỉ có schematic. J15: Table 2 ghi Open, Table 4 và 6 ghi Closed. Cả hai điểm chỉ kiểm được khi có board trong tay. Đã đưa vào checklist của `docs/journal/day7.md`.
+- **Khác biệt và chưa rõ:** UM v1 không nhắc tới USB-serial J20 (console SCI5), chỉ có schematic. J15: Table 2 ghi Open, Table 4 và 6 ghi Closed. Cả hai điểm chỉ kiểm được khi có board trong tay.
 - **v2 khác v1:** QSG v2 dùng J10 làm cổng debug USB, LED1 xanh dương, LED3 đỏ, LED6 là RGB, LED4 là đèn nguồn. Board port này chỉ đúng cho **v1**. Người dùng đã xác nhận board là **v1** (2026-12-18).
 
 ### 2026-12-18: Kiểm tra trước lần flash đầu tiên
@@ -142,9 +142,9 @@ Mẫu:
 
 | Ngày | Lớp | Lệnh | Kết quả | Log |
 | --- | --- | --- | --- | --- |
-| 2026-12-18 | 1 (host gcc) | `gcc` + shim ztest, `tests/unit/ob1203_conv/src/main.c` | 8/8 pass | journal day3 |
-| 2026-12-18 | build | 10 cấu hình `west build` (ck_ra6m5, qemu_cortex_m3) | 10/10 build, 0 warning | journal day6 |
-| 2026-12-18 | build | `twister -p ck_ra6m5 --cmake-only` 11 kịch bản dùng trên board | 11/11 | journal day6 |
+| 2026-12-18 | 1 (host gcc) | `gcc` + shim ztest, `tests/unit/ob1203_conv/src/main.c` | 8/8 pass | host gcc |
+| 2026-12-18 | build | 10 cấu hình `west build` (ck_ra6m5, qemu_cortex_m3) | 10/10 build, 0 warning | local build |
+| 2026-12-18 | build | `twister -p ck_ra6m5 --cmake-only` 11 kịch bản dùng trên board | 11/11 | local twister |
 | 2026-12-18 | 1 (`native_sim`, `qemu_cortex_m3`) | CI run 50229020001 | 12/12 trên mỗi nền | artifact `twister-reports` |
 | 2026-12-18 | 2 (`qemu_cortex_m3`) | CI run 50229020001, 3 biến thể trigger | own 17/18, global 17/18, none 15/18; phần còn lại là skip theo biến thể, 0 fail | artifact `twister-reports` |
 | 2026-12-18 | 2 (`native_sim`) | CI run 50229020001 | lỗi build (bug log ở trên) | |

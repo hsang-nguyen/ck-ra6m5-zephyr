@@ -39,7 +39,7 @@ Chuỗi mong đợi khi dùng cấu hình mặc định của binding (gain 3, 1
 
 Board DTS bật sẵn HS3001 (0x44) và ICP-10101 (0x63), nên trong trace có thể xen các frame tới hai địa chỉ này trước hoặc sau OB1203. Lọc decoder theo địa chỉ 0x53 cho dễ nhìn.
 
-Lưu thành `docs/la/ob1203_init.png` và file `.sr`. Thêm dòng log tương ứng vào `docs/journal/day7.md`.
+Lưu thành `docs/la/ob1203_init.png` và file `.sr`. Thêm dòng log tương ứng vào `NOTES.md`.
 
 ## Trace 2: đọc dữ liệu và INT (khuyến nghị)
 
