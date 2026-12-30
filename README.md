@@ -2,6 +2,8 @@
 
 Zephyr RTOS board port for the Renesas **CK-RA6M5 v1** (RA6M5, Cortex-M33) and an out-of-tree sensor driver for the Renesas **OB1203** light/proximity/PPG sensor.
 
+![Renesas CK-RA6M5 v1 board](boards/renesas/ck_ra6m5/doc/ck_ra6m5.webp)
+
 > Status: unit and emulated tests (layers 1 and 2) pass in CI, also with the driver staged into the
 > upstream Zephyr tree; hardware (layer 3) results are pending.
 > A row says **pass** only after the test has run, never because it builds.

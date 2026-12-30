@@ -38,7 +38,7 @@ Hardware
 ********
 
 The main crystal (X1, 24 MHz) is not fitted on this board. The PLL is fed by
-the 16 MHz HOCO (divided by 2, multiplied by 20) to give the 200 MHz system
+the 20 MHz HOCO (divided by 2, multiplied by 20) to give the 200 MHz system
 clock.
 
 Detailed hardware features of the RA6M5 MCU group can be found in the

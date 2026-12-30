@@ -13,7 +13,7 @@ Bảng này được trích từ bản text của PDF, nên phần bảng có th
 | Mục | Giá trị | Trang | Đã xác nhận |
 | --- | --- | --- | --- |
 | MCU | R7FA6M5BH3CFC, Cortex-M33, LQFP176 | 2 | ? |
-| XTAL chính | 24.000 MHz, X1 trên P212 (EXTAL) / P213 (XTAL). **X1, C18, C19 đều ghi DNF** → board dùng HOCO 20 MHz làm nguồn PLL | 3 | sch (kiểm mắt thường trên board xem X1 có lắp không) |
+| XTAL chính | 24.000 MHz, X1 trên P212 (EXTAL) / P213 (XTAL). **X1, C18, C19 đều ghi DNF** → board dùng HOCO 20 MHz làm nguồn PLL | 3 | sch, board (đã kiểm mắt thường: pad X1 trống) |
 | Sub-clock | 32.768 kHz, X2 trên XCIN/XCOUT. Chỉ C20/C21 ghi DNF, X2 không ghi DNF. Chưa bật trong DTS | 3 | sch |
 | Reset | RESET#, nút S1 | 5 | ? |
 | Boot mode | P201/MD | 5, 7 | ? |

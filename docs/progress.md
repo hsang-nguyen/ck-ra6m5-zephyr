@@ -68,7 +68,7 @@ Nếu trễ, giữ theo thứ tự ưu tiên: board port pass test trên board �
 
 - [ ] Chạy lại cả ba lớp, fix bug
 - [ ] `check_compliance.py` sạch: checkpatch với cấu hình Zephyr đã sạch trên mọi file mới; chạy đủ compliance trong cây upstream khi làm PR (`docs/upstream.md`)
-- [x] `boards/renesas/ck_ra6m5/doc/index.rst` (thiếu ảnh board `ck_ra6m5.webp`)
+- [x] `boards/renesas/ck_ra6m5/doc/index.rst` và ảnh board `ck_ra6m5.webp` (74 KB)
 - **Test:**
   - [ ] Cả ba lớp xanh
   - [ ] Compliance sạch
