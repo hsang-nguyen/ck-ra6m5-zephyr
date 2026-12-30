@@ -18,7 +18,7 @@ Zephyr RTOS board port for the Renesas **CK-RA6M5 v1** (RA6M5, Cortex-M33) and a
 | Emulated driver tests (18 cases incl. async read, 3 trigger modes) | `tests/drivers/sensor/ob1203/` | **pass** on `native_sim` and `qemu_cortex_m3`, all 3 trigger modes, 0 failed |
 | Board tests (I2C bus scan, OB1203 on hardware) | `tests/boards/ck_ra6m5/` | hardware run pending |
 | Sample (CSV over console) | `samples/ob1203/` | builds |
-| Hardware test runner | `scripts/hw_test.ps1`, `docs/hw-test.md` | ready |
+| Hardware test runner | `scripts/hw_test.sh`, `docs/hw-test.md` | ready |
 | Upstream PR | `docs/upstream.md` | after hardware run |
 
 ## Board support
@@ -79,7 +79,7 @@ Three layers, each catching a different class of bug:
 | --- | --- | --- |
 | Unit | `native_sim` | `west twister -T ck-ra6m5-zephyr/tests/unit -p native_sim` |
 | Emulated | `native_sim`, `qemu_cortex_m3` | `west twister -T ck-ra6m5-zephyr/tests/drivers/sensor/ob1203 -p native_sim -p qemu_cortex_m3` |
-| Hardware | CK-RA6M5 | `scripts/hw_test.ps1 -Port COMx` (see `docs/hw-test.md`) |
+| Hardware | CK-RA6M5 | `scripts/hw_test.sh -p <port>` (see `docs/hw-test.md`) |
 
 ### Results
 
@@ -88,7 +88,7 @@ Three layers, each catching a different class of bug:
 | 1 Unit | host gcc (ztest shim) | 12/12 pass |
 | 1 + 2 | GitHub Actions, `native_sim/native/64` + `qemu_cortex_m3` | **pass**: unit 12/12; emulated 17/18, 17/18, 15/18 per trigger mode, the rest skipped by design ([run](https://github.com/Sang-HCMUT/ck-ra6m5-zephyr/actions/runs/50234064678)) |
 | 2 upstream | Driver staged into Zephyr, `native_sim` 32/64-bit + `build_all/sensor` | **pass**: 186/186 test cases, `build_all/sensor` 16/16 built, 0 warnings |
-| 3 Hardware | CK-RA6M5, `scripts/hw_test.ps1` | pending |
+| 3 Hardware | CK-RA6M5, `scripts/hw_test.sh` | pending |
 
 ## Logic analyzer traces
 

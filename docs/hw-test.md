@@ -10,7 +10,7 @@ Mọi lệnh chạy từ `E:\CK_RA6M5`.
    - Jumper: giữ nguyên như lúc nhận board (J16 hở). Nếu `west flash` báo không kết nối được thì thử cắm J15. User manual v1 tự mâu thuẫn về J15, xem `docs/hardware.md`.
    - LED5 (vàng) nhấp nháy nghĩa là J-Link chưa được PC nhận; sáng đứng là đã kết nối (UM §5.2.1).
 2. Tìm cổng COM của console: Device Manager → Ports. Rút J20 ra rồi cắm lại để biết cổng nào là của RL78.
-3. J-Link chưa có trong PATH. Script tự thêm `C:\Program Files\SEGGER\JLink_V924a`.
+3. Script tự dò J-Link trong `PATH`, `/opt/SEGGER/JLink*` (Linux) hoặc `C:\Program Files\SEGGER\JLink*` (Git Bash trên Windows); nếu cài chỗ khác thì truyền `-j <đường-dẫn>`.
 4. Mở terminal 115200 8N1 (PuTTY hoặc `python -m serial.tools.miniterm COM5 115200`). Đóng terminal trước khi chạy twister, vì twister cần giữ cổng COM.
 
 ## 1. Nạp lần đầu bằng tay (bring-up)
@@ -43,8 +43,9 @@ Kỳ vọng: console in `Press the button`. Nhấn **S2** thì in `Button 11 pre
 
 ## 2. Test tự động bằng twister
 
-```powershell
-.\ck-ra6m5-zephyr\scripts\hw_test.ps1 -Port COM5
+```sh
+./ck-ra6m5-zephyr/scripts/hw_test.sh -p /dev/ttyACM0   # Linux
+./ck-ra6m5-zephyr/scripts/hw_test.sh -p COM5           # Windows (Git Bash)
 ```
 
 Script nạp và chạy lần lượt từng nhóm. Mỗi image cần khoảng 30 đến 60 giây:
@@ -61,11 +62,11 @@ Script nạp và chạy lần lượt từng nhóm. Mỗi image cần khoảng 3
 
 Test GPIO cần nối dây **PMOD2 (J5) chân 9 (P414) với chân 10 (P708)**, rồi chạy:
 
-```powershell
-.\ck-ra6m5-zephyr\scripts\hw_test.ps1 -Port COM5 -Only gpio -Loopback
+```sh
+./ck-ra6m5-zephyr/scripts/hw_test.sh -p COM5 --only gpio --loopback
 ```
 
-Chạy lại một nhóm: `-Only i2c`. Log từng test nằm ở `build\hw\<thời điểm>\<nhóm>\...\handler.log`.
+Chạy lại một nhóm: `--only i2c`. Log từng test nằm ở `build/hw/<thời điểm>/<nhóm>/.../handler.log`.
 
 ### Lỗi có thể gặp và cách đọc
 
@@ -86,7 +87,7 @@ Xem `docs/la/README.md`. Cần ít nhất một ảnh trace khớp với giá tr
 
 Ghi vào `NOTES.md` §4:
 
-1. Bảng Summary cuối cùng của `hw_test.ps1`.
+1. Bảng Summary cuối cùng của `hw_test.sh`.
 2. `handler.log` của nhóm bị FAIL.
 3. Ảnh trace (`docs/la/*.png`) cùng dòng log tương ứng.
 
