@@ -63,7 +63,7 @@ from HOCO through the PLL. See `NOTES.md` §2.
 
 ```sh
 mkdir ck-workspace && cd ck-workspace
-git clone https://github.com/Sang-HCMUT/ck-ra6m5-zephyr ck-ra6m5-zephyr
+git clone https://github.com/hsang-nguyen/ck-ra6m5-zephyr ck-ra6m5-zephyr
 west init -l ck-ra6m5-zephyr
 west update --narrow -o=--depth=1
 west build -p -b ck_ra6m5 deps/zephyr/samples/hello_world -d build/hello
@@ -88,7 +88,7 @@ Three layers, each catching a different class of bug:
 | Layer | Where | Result |
 | --- | --- | --- |
 | 1 Unit | host gcc (ztest shim) | 12/12 pass |
-| 1 + 2 | GitHub Actions, `native_sim/native/64` + `qemu_cortex_m3` | **pass**: unit 12/12; emulated 17/18, 17/18, 15/18 per trigger mode, the rest skipped by design ([run](https://github.com/Sang-HCMUT/ck-ra6m5-zephyr/actions/runs/50234064678)) |
+| 1 + 2 | GitHub Actions, `native_sim/native/64` + `qemu_cortex_m3` | **pass**: unit 12/12; emulated 17/18, 17/18, 15/18 per trigger mode, the rest skipped by design ([run](https://github.com/hsang-nguyen/ck-ra6m5-zephyr/actions/runs/50234064678)) |
 | 2 upstream | Driver staged into Zephyr, `native_sim` 32/64-bit + `build_all/sensor` | **pass**: 186/186 test cases, `build_all/sensor` 16/16 built, 0 warnings |
 | 3 Hardware | CK-RA6M5, `scripts/hw_test.sh` | pending |
 
