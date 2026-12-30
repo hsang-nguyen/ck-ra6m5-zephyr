@@ -35,6 +35,29 @@ Jumper J16: cắm khi dùng JTAG ngoài (giữ S124 ở reset). Jumper J15 nối
 
 Console: user manual v1 không nhắc tới bộ chuyển USB-serial. Theo schematic trang 15, SCI5 (P501/P502) đi qua RL78G1C ra **J20**; J14 chỉ nối với J-Link OB (S124). Cần xác nhận trên board rằng console ra cổng J20.
 
+## 3 cổng USB và bảng Jumper
+
+### 3 cổng Micro-USB (tr.6, 7, 15)
+
+| Cổng | Vị trí | Nối tới | Công dụng | Cấp nguồn cho RA6M5? |
+| --- | --- | --- | --- | --- |
+| **J14 (`DEBUG1`)** | Mép phải, cạnh RJ45 | S124 (J-Link OB) | Nạp code & debug SWD (`west flash -r jlink`) | **Có** (+5 V qua D2) |
+| **J20** | Mép trái phía trên, cạnh D12 | RL78/G1C → SCI5 (`P501`/`P502`) | UART console (115200 8N1) | **Không** (chỉ nuôi riêng RL78) |
+| **J13 (`USB FS`)** | Mép trái phía dưới | Trực tiếp `USB_DM`/`USB_DP` của RA6M5 | USB Device / Host của firmware | **Có** nếu J21 đóng |
+
+### Bảng Jumper mặc định (tr.4–7, 10, UM Table 2/4/6/7)
+
+| Jumper | Tín hiệu & mức logic | Mặc định (Debug OB) | Chức năng |
+| --- | --- | --- | --- |
+| **J2** | `+3V3` → `VCC` của RA6M5 | **Đóng (Closed)** | Đo dòng MCU. **Nếu hở, RA6M5 mất nguồn** dù LED6 trắng vẫn sáng |
+| **J11 (`BOOT/MD`)** | `P201/MD` (pull-up R89 22 kΩ): Hở = **1** (3.3 V), Đóng = **0** (GND qua R90 1 kΩ) | **Hở (Open)** (`MD = 1`) | Hở = Normal Boot (chạy Flash); Đóng = SCI/USB Boot mode |
+| **J16** | `RES` của S124 (pull-up R32 10 kΩ): Hở = **1**, Đóng = **0** (GND) | **Hở (Open)** | Hở = dùng J-Link OB (J14); Đóng = giữ S124 ở reset để dùng JTAG ngoài (J10) |
+| **J15 (`TZ`)** | Nối `P201/MD` của RA6M5 vào `P100` của S124 | **Hở trước** (đóng nếu lỗi kết nối) | UM v1 mâu thuẫn (Table 2 ghi Open, Table 4/6 ghi Closed) |
+| **J22 (`FUNC/HOST`)** | Chọn nguồn `USBFS_VBUS` cho J13 | **Đóng 2–3 (`FUNC`)** | 2–3 = USB Device mode; 1–2 = USB Host mode |
+| **J21** | Nối `USBFS_VBUS` vào `+5V_USBFS` | **Đóng (Closed)** | Đóng = cấp nguồn từ J13 (bus-powered); Hở = self-powered |
+| **J17 (`EXT BATT`)** | Nguồn ngoài +5 V (pin 2 = +5 V, pin 1 = GND) | **Hở (Open)** | Cấp nguồn ngoài / 3 pin AA |
+| **J1 / J7** | Đo dòng PMOD1 / PMOD2 (đã nối tắt sẵn bằng R1/R21 0 Ω) | **Hở (Open)** | Header đo dòng mở rộng |
+
 ## LED và nút
 
 | Chức năng | Chân | Mức tích cực | Trang | Đã xác nhận |

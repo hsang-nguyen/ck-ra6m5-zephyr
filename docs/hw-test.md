@@ -6,9 +6,9 @@ Mọi lệnh chạy từ `E:\CK_RA6M5`.
 
 ## 0. Chuẩn bị (5 phút)
 
-1. Cắm **hai** cáp USB: **J14** (DEBUG1, J-Link OB) để nạp code, và **J20** (USB-serial RL78G1C) để xem console. Theo schematic trang 7 và 15, SCI5 chỉ nối ra J20. User manual v1 không nhắc tới J20, nên đây là điểm cần xác nhận trên board.
-   - Jumper: giữ nguyên như lúc nhận board (J16 hở). Nếu `west flash` báo không kết nối được thì thử cắm J15. User manual v1 tự mâu thuẫn về J15, xem `docs/hardware.md`.
-   - LED5 (vàng) nhấp nháy nghĩa là J-Link chưa được PC nhận; sáng đứng là đã kết nối (UM §5.2.1).
+1. Cắm **hai** cáp USB: **J14** (DEBUG1, J-Link OB — cấp nguồn 5 V cho cả mạch và nạp code) và **J20** (mép trái phía trên, cạnh D12 — USB-serial RL78G1C cho console SCI5; **J20 không cấp nguồn cho RA6M5**). Cổng **J13** (mép trái phía dưới, USB FS) chưa cần cắm.
+   - Kiểm tra 4 jumper trước khi cấp nguồn (chi tiết xem `docs/hardware.md`): **J2 đóng** (cấp 3.3 V cho RA6M5), **J11 (`BOOT/MD`) hở** (`MD = 1`, Normal Boot), **J16 hở** (bật S124 J-Link OB), **J15 (`TZ`) để hở trước** (chỉ cắm đóng nếu `west flash` báo lỗi kết nối RA6M5).
+   - **LED6 (trắng, gạch ngang chữ `CK-RA6M5`)** sáng = nguồn 3.3 V tốt. **LED5 (vàng, cạnh J14)** nhấp nháy = J-Link chưa được PC nhận; sáng đứng = đã kết nối (UM §5.2.1).
 2. Tìm cổng COM của console: Device Manager → Ports. Rút J20 ra rồi cắm lại để biết cổng nào là của RL78.
 3. Script tự dò J-Link trong `PATH`, `/opt/SEGGER/JLink*` (Linux) hoặc `C:\Program Files\SEGGER\JLink*` (Git Bash trên Windows); nếu cài chỗ khác thì truyền `-j <đường-dẫn>`.
 4. Mở terminal 115200 8N1 (PuTTY hoặc `python -m serial.tools.miniterm COM5 115200`). Đóng terminal trước khi chạy twister, vì twister cần giữ cổng COM.
