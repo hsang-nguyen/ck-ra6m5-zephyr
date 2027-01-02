@@ -41,7 +41,7 @@ Nếu trễ, giữ theo thứ tự ưu tiên: board port pass test trên board �
 - [x] Module driver: binding, Kconfig, CMakeLists, `init` nhận dạng chip (PART_ID không được công bố, xem NOTES §1)
 - [x] Tách hàm quy đổi raw → đơn vị thành hàm thuần (`ob1203_conv.c`)
 - **Test:**
-  - [x] Unit test hàm quy đổi pass trên `native_sim`: 12/12 (CI run 50232848963)
+  - [x] Unit test hàm quy đổi pass trên `native_sim`: 12/12 (CI run 52691872599)
   - [ ] Board thật: đọc đúng PART_ID
   - [ ] Có trace logic analyzer đọc PART_ID → `docs/la/`
 
@@ -50,8 +50,8 @@ Nếu trễ, giữ theo thứ tự ưu tiên: board port pass test trên board �
 - [x] `sample_fetch` / `channel_get` đầy đủ
 - [x] I2C emulator `ob1203_emul.c` theo register map
 - **Test:**
-  - [x] Emulated ztest pass trên `native_sim` (CI run 50232848963)
-  - [x] Emulated ztest pass trên `qemu_cortex_m3` (CI run 50232848963)
+  - [x] Emulated ztest pass trên `native_sim` (CI run 52691872599)
+  - [x] Emulated ztest pass trên `qemu_cortex_m3` (CI run 52691872599)
   - [ ] Board thật: giá trị đo hợp lý so với tham chiếu
 
 ## Ngày 5: trigger + test lỗi + CI
@@ -62,7 +62,7 @@ Nếu trễ, giữ theo thứ tự ưu tiên: board port pass test trên board �
 - [x] GitHub Actions chạy lớp 1 + 2 mỗi lần push
 - **Test:**
   - [x] Test lỗi pass trên emulator (NACK, sai PART_ID, lỗi bus khi fetch và async)
-  - [x] CI xanh: `build-and-test` và `upstream-dry-run` (run 50234064678)
+  - [x] CI xanh: `build-and-test` và `upstream-dry-run` (run 52691872599)
 
 ## Ngày 6: chạy lại toàn bộ, compliance, doc
 
@@ -87,5 +87,5 @@ Nếu trễ, giữ theo thứ tự ưu tiên: board port pass test trên board �
 - [x] Emulated test pass trên `native_sim` và `qemu_cortex_m3`, có ít nhất 3 test nhánh lỗi
 - [ ] Twister trên board thật pass cho UART, GPIO, I2C, flash và driver cảm biến
 - [ ] Có ít nhất một ảnh trace logic analyzer khớp với giá trị đọc được
-- [x] CI xanh trên GitHub (run 50234064678)
+- [x] CI xanh trên GitHub (run 52691872599)
 - [ ] PR board port đã mở: link `____`

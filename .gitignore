@@ -6,6 +6,10 @@ twister-out*/
 # Local hardware map (contains probe serial numbers)
 map.yml
 
+# Local study notes
+tech.md
+flow.md
+
 # Vendor PDFs: copyrighted, keep local only
 
 # Python
